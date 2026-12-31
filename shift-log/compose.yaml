@@ -1,0 +1,38 @@
+services:
+  redis:
+    image: redis:7.4
+
+    volumes:
+      - redis-data:/data
+
+
+  north:
+    build: .
+
+    ports:
+      - 8080:8000
+    
+    environment:
+      STATION_NAME: north
+      REDIS_HOST: redis
+
+    depends_on:
+      - redis
+
+
+
+  south:
+    build: .
+
+    ports:
+      - 8081:8000
+
+    environment:
+      STATION_NAME: south
+      REDIS_HOST: redis
+
+    depends_on:
+      - redis
+
+volumes:
+  redis-data:

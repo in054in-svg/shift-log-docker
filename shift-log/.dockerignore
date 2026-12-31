@@ -1,0 +1,5 @@
+.env    
+.venv    
+tests    
+data    
+every __pycache__ folder, at any depth
